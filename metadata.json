@@ -1,0 +1,6 @@
+{
+  "name": "Dashboard Terpadu Rumah Qur'an Temi",
+  "description": "Sistem Informasi Manajemen dan Dashboard Terintegrasi untuk memantau prestasi siswa, capaian tahfidz Al-Qur'an, nilai akademik, dan keuangan di TKQ Rumah Qur'an Temi, SDIT H. Maksudi Temi, dan MDTU Qur'ani Temi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

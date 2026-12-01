@@ -5,7 +5,12 @@ export type RoleType =
   | 'guru'
   | 'bendahara';
 
-export type PublicationStatus = 'draf' | 'dipublikasikan';
+export type PublicationStatus =
+  | 'draf'
+  | 'menunggu_validasi'
+  | 'disetujui'
+  | 'dipublikasikan';
+
 export type PortalVerificationMode = 'nis' | 'open';
 
 export type InstitutionId = 'tkq' | 'sdit' | 'mdtu';
@@ -21,6 +26,7 @@ export type NavSection =
   | 'master-tahun'
   | 'prestasi-dashboard'
   | 'prestasi-data'
+  | 'prestasi-validasi'
   | 'prestasi-riwayat'
   | 'tahfidz-dashboard'
   | 'tahfidz-tracking'
@@ -29,17 +35,27 @@ export type NavSection =
   | 'akademik-dashboard'
   | 'akademik-input'
   | 'akademik-rekap'
+  | 'akademik-validasi'
+  | 'akademik-publikasi'
   | 'akademik-riwayat'
   | 'keuangan-dashboard'
+  | 'keuangan-pengaturan-spp'
+  | 'keuangan-tagihan'
+  | 'keuangan-pembayaran'
+  | 'keuangan-riwayat'
+  | 'keuangan-tunggakan'
+  | 'keuangan-whatsapp'
   | 'keuangan-pemasukan'
   | 'keuangan-pengeluaran'
-  | 'keuangan-pembayaran'
-  | 'keuangan-tunggakan'
   | 'keuangan-laporan'
+  | 'portal-pengaturan'
+  | 'portal-orangtua'
   | 'laporan-siswa'
+  | 'laporan-guru'
   | 'laporan-prestasi'
   | 'laporan-tahfidz'
   | 'laporan-akademik'
+  | 'laporan-spp'
   | 'laporan-keuangan'
   | 'laporan-gabungan'
   | 'pengaturan-pengguna'
@@ -48,8 +64,15 @@ export type NavSection =
   | 'pengaturan-tahun'
   | 'pengaturan-tahfidz'
   | 'pengaturan-keuangan'
-  | 'pengaturan-log'
-  | 'portal-orangtua';
+  | 'pengaturan-whatsapp'
+  | 'pengaturan-aplikasi'
+  | 'pengaturan-log';
+
+export interface AdminPermissions {
+  canAccessFinance?: boolean;
+  canApprovePublications?: boolean;
+  canManagePortal?: boolean;
+}
 
 export interface UserProfile {
   uid: string;
@@ -58,6 +81,7 @@ export interface UserProfile {
   displayName: string;
   role: RoleType;
   institutionId: InstitutionScope;
+  permissions?: AdminPermissions;
   assignedClassIds?: string[];
   teacherId?: string;
   isActive: boolean;
@@ -71,6 +95,7 @@ export interface UserInvite {
   displayName: string;
   role: RoleType;
   institutionId: InstitutionScope;
+  permissions?: AdminPermissions;
   assignedClassIds?: string[];
   isActive: boolean;
   createdBy: string;
@@ -103,6 +128,7 @@ export interface AcademicYear {
   name: string;
   semester: 'Ganjil' | 'Genap';
   isActive: boolean;
+  isArchived?: boolean;
   startDate?: string;
   endDate?: string;
   createdAt?: unknown;
@@ -118,6 +144,7 @@ export interface ClassRoom {
   homeroomTeacherName?: string;
   academicYearId?: string;
   capacity?: number;
+  status?: 'aktif' | 'arsip';
   createdAt?: unknown;
   updatedAt?: unknown;
 }
@@ -130,7 +157,11 @@ export interface Teacher {
   gender: 'L' | 'P';
   phone?: string;
   email?: string;
+  position?: string;
   specialization?: string;
+  subjectIds?: string[];
+  classIds?: string[];
+  isTahfidzMentor?: boolean;
   status: 'aktif' | 'nonaktif';
   createdAt?: unknown;
   updatedAt?: unknown;
@@ -141,6 +172,7 @@ export interface Student {
   institutionId: InstitutionId;
   classId: string;
   className?: string;
+  noInduk?: string;
   nis: string;
   nisn?: string;
   fullName: string;
@@ -148,11 +180,19 @@ export interface Student {
   birthPlace?: string;
   birthDate?: string;
   address?: string;
+  fatherName?: string;
+  motherName?: string;
   parentName?: string;
   parentPhone?: string;
   entryYear?: number;
   status: 'aktif' | 'lulus' | 'pindah' | 'nonaktif';
+  photoAttachmentId?: string;
   portalEnabled?: boolean;
+  portalConsent?: boolean;
+  portalPublishGrades?: boolean;
+  portalPublishAchievements?: boolean;
+  portalPublishTahfidz?: boolean;
+  portalVisibleSemesters?: string[];
   createdAt?: unknown;
   updatedAt?: unknown;
 }
@@ -201,6 +241,8 @@ export interface Achievement {
   attachmentId?: string;
   attachmentUrl?: string;
   publicationStatus?: PublicationStatus;
+  validatedAt?: string;
+  validatedBy?: string;
   publishedAt?: string;
   publishedBy?: string;
   createdBy: string;
@@ -213,6 +255,8 @@ export interface TahfidzTarget {
   institutionId: InstitutionId;
   classId?: string;
   className?: string;
+  studentId?: string;
+  studentName?: string;
   targetName: string;
   targetJuzCount?: number;
   targetSurahCount?: number;
@@ -235,6 +279,7 @@ export interface TahfidzRecord {
   className?: string;
   teacherId?: string;
   teacherName?: string;
+  academicYearId?: string;
   depositDate: string;
   juz: number;
   surahNumber: number;
@@ -246,6 +291,7 @@ export interface TahfidzRecord {
   quality: TahfidzQuality;
   achievementStatus: 'tervalidasi' | 'perlu_ulang';
   notes?: string;
+  approvedNotes?: string;
   createdBy: string;
   createdAt?: unknown;
   updatedAt?: unknown;
@@ -267,9 +313,12 @@ export interface Grade {
   practiceScore: number;
   examScore: number;
   finalScore: number;
+  predicate?: string;
   notes?: string;
   learningDescription?: string;
   publicationStatus?: PublicationStatus;
+  validatedAt?: string;
+  validatedBy?: string;
   publishedAt?: string;
   publishedBy?: string;
   teacherId?: string;
@@ -326,6 +375,7 @@ export interface ParentPortalDirectoryEntry {
   entryYear?: number;
   portalEnabled: boolean;
   verificationMode: PortalVerificationMode;
+  hasNoInduk?: boolean;
   publishedGradesCount?: number;
   publishedAchievementsCount?: number;
   publishedReportsCount?: number;
@@ -344,6 +394,7 @@ export interface ParentPortalGradeItem {
   practiceScore: number;
   examScore: number;
   finalScore: number;
+  predicate?: string;
   notes?: string;
   learningDescription?: string;
   publishedAt?: string;
@@ -401,6 +452,14 @@ export interface ParentPortalProfile {
   status: Student['status'];
   parentName?: string;
   homeroomTeacherName?: string;
+  photoPublicAttachmentId?: string;
+  portalConsent?: boolean;
+  publicationControls?: {
+    showGrades: boolean;
+    showAchievements: boolean;
+    showTahfidz: boolean;
+    visibleSemesters?: string[];
+  };
   tahfidzSummary: {
     uniqueAyahs: number;
     completedSurahsCount: number;
@@ -416,6 +475,7 @@ export interface ParentPortalProfile {
       ayahEnd: number;
       activityType: TahfidzActivityType;
       quality: TahfidzQuality;
+      approvedNotes?: string;
     }>;
   };
   publishedGrades: ParentPortalGradeItem[];
@@ -459,21 +519,52 @@ export interface FinancialTransaction {
   updatedAt?: unknown;
 }
 
+export interface SppConfig {
+  id: string;
+  institutionId: InstitutionId;
+  scope: 'lembaga' | 'kelas' | 'siswa';
+  classId?: string;
+  className?: string;
+  studentId?: string;
+  studentName?: string;
+  academicYearId?: string;
+  academicYearName?: string;
+  billTypeName: string;
+  nominal: number;
+  discountAmount?: number;
+  isExempt?: boolean;
+  startMonth?: number;
+  startYear?: number;
+  dueDay?: number;
+  isActive: boolean;
+  notes?: string;
+  createdBy: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
 export interface StudentBill {
   id: string;
   institutionId: InstitutionId;
   studentId: string;
   studentName?: string;
+  noInduk?: string;
   nis?: string;
   classId?: string;
   className?: string;
+  academicYearId?: string;
   billTypeId?: string;
   billTypeName: string;
   period?: string;
+  billMonth?: number;
+  billYear?: number;
   billAmount: number;
+  discountAmount?: number;
+  isExempt?: boolean;
+  sppConfigId?: string;
   paidAmount: number;
   remainingAmount: number;
-  status: 'lunas' | 'sebagian' | 'belum_lunas';
+  status: 'lunas' | 'sebagian' | 'belum_lunas' | 'dibatalkan';
   dueDate?: string;
   createdBy: string;
   createdAt?: unknown;
@@ -495,10 +586,52 @@ export interface Payment {
   paymentMethod: PaymentMethod;
   officerName: string;
   notes?: string;
+  attachmentId?: string;
   transactionId?: string;
   status: 'sah' | 'dibatalkan';
   createdBy: string;
   createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type WhatsAppReminderStatus =
+  | 'pesan_disiapkan'
+  | 'whatsapp_dibuka'
+  | 'dikonfirmasi_terkirim'
+  | 'sudah_ditanggapi'
+  | 'tindak_lanjut';
+
+export type WhatsAppTemplateType = 'umum' | 'belum_tercatat' | 'sebagian' | 'custom';
+
+export interface WhatsAppReminderLog {
+  id: string;
+  institutionId: InstitutionId;
+  billId?: string;
+  studentId: string;
+  studentName: string;
+  parentName?: string;
+  phoneTarget: string;
+  periodLabel: string;
+  officerId: string;
+  officerName: string;
+  templateType: WhatsAppTemplateType;
+  messagePreview: string;
+  status: WhatsAppReminderStatus;
+  notes?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export interface AppSettings {
+  id: string;
+  appName: string;
+  waTemplates: {
+    umum: string;
+    belum_tercatat: string;
+    sebagian: string;
+  };
+  defaultPortalConsentRequired?: boolean;
+  updatedBy?: string;
   updatedAt?: unknown;
 }
 
@@ -518,7 +651,7 @@ export interface ActivityLog {
 export interface Attachment {
   id: string;
   institutionId: InstitutionId;
-  module: 'achievement' | 'transaction';
+  module: 'achievement' | 'transaction' | 'payment_proof' | 'student_photo';
   fileName: string;
   mimeType: 'image/jpeg' | 'image/png' | 'image/webp' | 'application/pdf';
   dataUrl: string;
@@ -531,7 +664,81 @@ export const ROLE_LABELS: Record<RoleType, string> = {
   admin_lembaga: 'Admin Lembaga',
   kepala_lembaga: 'Kepala Lembaga',
   guru: 'Guru / Pembimbing',
-  bendahara: 'Bendahara',
+  bendahara: 'Bendahara (Legacy)',
+};
+
+export const PUBLICATION_STATUS_LABELS: Record<PublicationStatus, string> = {
+  draf: 'Draf',
+  menunggu_validasi: 'Menunggu Validasi',
+  disetujui: 'Disetujui',
+  dipublikasikan: 'Dipublikasikan',
+};
+
+export const WA_REMINDER_STATUS_LABELS: Record<WhatsAppReminderStatus, string> = {
+  pesan_disiapkan: 'Pesan Disiapkan',
+  whatsapp_dibuka: 'WhatsApp Dibuka',
+  dikonfirmasi_terkirim: 'Dikonfirmasi Terkirim',
+  sudah_ditanggapi: 'Sudah Ditanggapi',
+  tindak_lanjut: 'Sudah Tindak Lanjut',
+};
+
+export const DEFAULT_WA_TEMPLATES: AppSettings['waTemplates'] = {
+  umum: `Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Yth. Bapak/Ibu [Nama Orang Tua].
+
+Mohon izin, kami dari bagian administrasi Rumah Qur'an Temi ingin menyampaikan informasi mengenai administrasi pendidikan ananda [Nama Siswa] untuk periode [Bulan/Tahun].
+
+Berdasarkan catatan administrasi kami, pembayaran SPP untuk periode tersebut saat ini belum tercatat lunas.
+
+Apabila Bapak/Ibu telah melakukan pembayaran, kami mohon kesediaannya untuk menginformasikan atau mengirimkan bukti pembayaran agar dapat kami periksa kembali.
+
+Apabila belum sempat melakukan pembayaran, Bapak/Ibu dapat menghubungi kami apabila memerlukan informasi lebih lanjut.
+
+Terima kasih atas perhatian, kepercayaan, dan kerja sama Bapak/Ibu dalam mendukung pendidikan ananda.
+
+Semoga Allah SWT senantiasa memberikan kemudahan dan keberkahan bagi keluarga kita.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+Hormat kami,
+Administrasi Rumah Qur'an Temi.`,
+  belum_tercatat: `Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Yth. Bapak/Ibu [Nama Orang Tua].
+
+Mohon izin menghubungi Bapak/Ibu. Kami ingin melakukan konfirmasi administrasi pembayaran SPP ananda [Nama Siswa] untuk periode [Bulan/Tahun].
+
+Saat ini pembayaran tersebut belum terlihat pada rekap administrasi kami.
+
+Barangkali Bapak/Ibu sudah melakukan pembayaran, namun bukti atau informasinya belum kami terima.
+
+Apabila berkenan, mohon bantuannya untuk mengirimkan informasi pembayaran agar dapat kami sesuaikan dengan catatan administrasi.
+
+Terima kasih banyak atas perhatian dan kerja sama Bapak/Ibu.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+Administrasi Rumah Qur'an Temi.`,
+  sebagian: `Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Yth. Bapak/Ibu [Nama Orang Tua].
+
+Mohon izin menyampaikan informasi administrasi pembayaran SPP ananda [Nama Siswa].
+
+Berdasarkan catatan kami, pembayaran untuk periode [Bulan/Tahun] telah kami terima sebesar [Jumlah Pembayaran], dan masih terdapat sisa administrasi sebesar [Sisa Pembayaran].
+
+Informasi ini kami sampaikan sebagai konfirmasi agar catatan administrasi kita tetap sesuai.
+
+Apabila terdapat perbedaan catatan atau Bapak/Ibu ingin melakukan konfirmasi, kami dengan senang hati siap membantu.
+
+Terima kasih atas perhatian dan kerja sama Bapak/Ibu.
+
+Semoga Allah SWT senantiasa memberikan keberkahan.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+Administrasi Rumah Qur'an Temi.`,
 };
 
 export const INSTITUTION_LIST: Array<{
@@ -588,3 +795,10 @@ export const LEVEL_LABELS: Record<AchievementLevel, string> = {
   nasional: 'Nasional',
   internasional: 'Internasional',
 };
+
+export function computeGradePredicate(score: number): string {
+  if (score >= 90) return 'A (Mumtaz)';
+  if (score >= 80) return 'B (Baik)';
+  if (score >= 70) return 'C (Cukup)';
+  return 'D (Bimbingan)';
+}

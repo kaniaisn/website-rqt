@@ -1,0 +1,1400 @@
+# MASTER PROMPT — SISTEM INFORMASI TERPADU RUMAH QUR'AN TEMI
+
+## 1. PERAN DAN TUGAS AI
+
+Bertindaklah sebagai Senior Full-Stack Developer, Software Architect, UI/UX Designer, Database Engineer, dan System Analyst yang berpengalaman membangun sistem informasi pendidikan.
+
+Saya ingin membangun sebuah aplikasi web profesional bernama:
+
+**SISTEM INFORMASI TERPADU RUMAH QUR'AN TEMI**
+
+Aplikasi ini merupakan pusat pengelolaan administrasi, pendidikan, prestasi, tahfidz, akademik, dan keuangan untuk tiga lembaga pendidikan yang berada di bawah Rumah Qur'an Temi.
+
+Aplikasi harus benar-benar berfungsi dan terhubung ke database. Jangan hanya membuat desain dashboard, mockup, atau tampilan statis.
+
+Seluruh fitur seperti tambah data, edit, hapus, pencarian, filter, penyimpanan, perhitungan, grafik, ekspor, dan publikasi harus berfungsi dengan baik.
+
+Gunakan bahasa Indonesia sebagai bahasa utama seluruh aplikasi.
+
+---
+
+# 2. IDENTITAS LEMBAGA
+
+Nama utama: Rumah Qur'an Temi.
+
+Terdapat tiga lembaga yang dikelola:
+
+1. **TKQ Rumah Qur'an Temi**
+2. **SDIT H. Maksudi Temi**
+3. **MDTU Qur'ani Temi**
+
+Ketiga lembaga harus menggunakan satu aplikasi dan satu database terintegrasi.
+
+Namun, data masing-masing lembaga harus tetap terpisah berdasarkan identitas lembaga.
+
+Super Admin dapat melihat keseluruhan data, sedangkan pengguna lainnya hanya dapat mengakses data sesuai lembaga dan kewenangannya.
+
+---
+
+# 3. DESAIN UI/UX DAN IDENTITAS VISUAL
+
+Buat desain aplikasi yang modern, elegan, profesional, minimalis, dan nyaman digunakan.
+
+Gunakan kombinasi warna:
+
+- Tosca sebagai warna utama.
+- Putih sebagai warna dasar.
+- Emas sebagai aksen.
+- Abu-abu muda sebagai warna pendukung.
+
+### Konsep tampilan
+
+- Sidebar navigasi di sebelah kiri.
+- Header di bagian atas.
+- Logo Rumah Qur'an Temi.
+- Nama pengguna dan foto profil.
+- Notifikasi.
+- Pilihan lembaga.
+- Kartu statistik.
+- Grafik interaktif.
+- Tabel data dengan pencarian dan filter.
+- Formulir input yang rapi.
+- Tampilan responsif untuk desktop, tablet, dan smartphone.
+
+Gunakan ikon modern dengan gaya yang konsisten.
+
+Gunakan tipografi yang mudah dibaca. Hindari ukuran tulisan terlalu kecil, warna terlalu ramai, dan elemen yang berlebihan.
+
+Buat UI/UX yang mudah digunakan oleh tenaga pendidik dan staf administrasi yang tidak selalu memiliki kemampuan teknis.
+
+---
+
+# 4. SISTEM LOGIN DAN HAK AKSES
+
+Aplikasi hanya memiliki empat jenis role internal.
+
+## A. SUPER ADMIN
+
+Super Admin merupakan pengelola utama aplikasi.
+
+Hak akses:
+- Mengakses semua lembaga.
+- Melihat dashboard gabungan.
+- Mengelola seluruh data siswa.
+- Mengelola data guru.
+- Mengelola data kelas.
+- Mengelola data prestasi.
+- Mengelola tahfidz.
+- Mengelola nilai akademik.
+- Mengakses seluruh data keuangan.
+- Mengelola pembayaran SPP.
+- Mengelola akun pengguna.
+- Mengatur role dan hak akses.
+- Mengelola publikasi Portal Orang Tua.
+- Mengatur tahun ajaran.
+- Mengakses seluruh laporan.
+- Melihat log aktivitas sistem.
+- Mengatur konfigurasi aplikasi.
+
+## B. ADMIN
+
+Admin mengelola administrasi berdasarkan lembaga yang ditugaskan.
+
+Hak akses:
+- Mengelola data siswa.
+- Mengelola data guru dan kelas.
+- Mengelola data akademik.
+- Mengelola data prestasi.
+- Mengelola data tahfidz.
+- Mengelola publikasi data.
+- Mengakses laporan lembaga.
+
+Admin dapat diberikan izin tambahan untuk mengakses modul keuangan oleh Super Admin.
+
+**Tidak perlu membuat role Bendahara tersendiri.** Bendahara menggunakan akun Admin dengan izin khusus Keuangan.
+
+Hak akses Admin harus dapat dikonfigurasi secara individual oleh Super Admin.
+
+## C. GURU
+
+Hak akses:
+- Melihat data siswa yang diajar.
+- Melihat data kelas.
+- Menginput nilai akademik.
+- Mengedit nilai sesuai kewenangan.
+- Menginput perkembangan tahfidz.
+- Mengelola riwayat setoran hafalan.
+- Menginput prestasi siswa.
+- Melihat perkembangan siswa.
+- Melihat laporan akademik kelas yang menjadi tanggung jawabnya.
+
+Guru tidak memiliki akses keuangan dan tidak dapat mengelola pengguna.
+
+## D. KEPALA SEKOLAH / KEPALA LEMBAGA
+
+Hak akses:
+- Melihat dashboard lembaga yang dipimpin.
+- Melihat statistik siswa.
+- Memantau prestasi siswa.
+- Memantau perkembangan tahfidz.
+- Memantau nilai akademik.
+- Melihat laporan keuangan lembaga.
+- Memantau pembayaran SPP.
+- Melihat statistik pembayaran yang belum lunas.
+- Memvalidasi nilai dan prestasi sesuai kewenangan.
+- Memberikan persetujuan publikasi.
+
+Kepala lembaga hanya dapat mengakses lembaga yang menjadi tanggung jawabnya.
+
+**PENTING:** Hak akses harus diperiksa oleh backend/database. Jangan hanya menyembunyikan tombol atau menu dari frontend.
+
+---
+
+# 5. DASHBOARD UTAMA TERINTEGRASI
+
+Buat dashboard utama untuk Super Admin.
+
+Pada bagian atas, sediakan filter pilihan lembaga:
+
+- Semua Lembaga.
+- TKQ Rumah Qur'an Temi.
+- SDIT H. Maksudi Temi.
+- MDTU Qur'ani Temi.
+
+Ketika pilihan lembaga berubah, seluruh statistik, grafik, dan tabel harus menyesuaikan data lembaga yang dipilih.
+
+### Kartu statistik utama
+
+Tampilkan:
+
+1. Total seluruh siswa.
+2. Total siswa TKQ.
+3. Total siswa SDIT.
+4. Total siswa MDTU.
+5. Total guru.
+6. Total prestasi siswa.
+7. Total capaian tahfidz.
+8. Rata-rata nilai akademik.
+9. Total pemasukan.
+10. Total pengeluaran.
+11. Saldo keuangan.
+12. Jumlah pembayaran SPP yang belum lunas.
+
+### Grafik dashboard
+
+Buat grafik berikut:
+
+- Grafik jumlah siswa setiap lembaga.
+- Grafik perkembangan prestasi siswa.
+- Grafik perkembangan hafalan Al-Qur'an.
+- Grafik rata-rata nilai akademik.
+- Grafik pemasukan dan pengeluaran.
+- Grafik pembayaran SPP bulanan.
+- Grafik persentase pembayaran lunas dan belum lunas.
+
+Tambahkan daftar informasi terbaru:
+- Prestasi siswa terbaru.
+- Setoran tahfidz terbaru.
+- Nilai yang baru diinput.
+- Pembayaran SPP terbaru.
+- Aktivitas pengguna terbaru.
+
+Sediakan filter bulan, tahun, semester, dan tahun ajaran.
+
+Semua statistik harus dihitung dari data asli dalam database, bukan angka contoh.
+
+---
+
+# 6. MANAJEMEN DATA SISWA
+
+Buat modul pengelolaan data siswa yang lengkap.
+
+### Data siswa
+
+Setiap siswa memiliki informasi:
+
+- ID siswa.
+- No Induk.
+- NIS.
+- NISN.
+- Nama lengkap.
+- Jenis kelamin.
+- Tempat lahir.
+- Tanggal lahir.
+- Alamat.
+- Nama ayah.
+- Nama ibu.
+- Nama wali.
+- Nomor WhatsApp orang tua/wali.
+- Lembaga.
+- Kelas.
+- Tahun masuk.
+- Status siswa.
+- Foto siswa jika tersedia.
+
+**Penting:** No Induk, NIS, dan NISN harus menjadi tiga field yang berbeda. Jangan menganggap ketiganya sebagai nomor yang sama.
+
+### Fitur pengelolaan
+
+- Tambah siswa.
+- Edit siswa.
+- Hapus siswa dengan konfirmasi.
+- Detail profil siswa.
+- Pencarian berdasarkan nama, NIS, NISN, dan No Induk.
+- Filter lembaga.
+- Filter kelas.
+- Filter status siswa.
+- Impor Excel.
+- Impor CSV.
+- Ekspor Excel.
+- Ekspor CSV.
+- Pagination.
+
+### Fitur impor Excel
+
+Buat fitur impor data yang cerdas.
+
+Ketentuannya:
+
+- Mampu membaca header walaupun tidak berada di baris pertama.
+- Mengenali variasi header seperti Nama, Nama Lengkap, NIS, NISN, dan No Induk.
+- Memberikan pemetaan kolom manual jika header tidak dikenali.
+- Menampilkan pratinjau sebelum data disimpan.
+- Mempertahankan format nomor induk dan NISN sebagai teks.
+- Memeriksa duplikasi berdasarkan identitas yang sesuai.
+- Menampilkan data yang berhasil diimpor.
+- Menampilkan data yang gagal diimpor beserta alasannya.
+- Tidak menghapus atau menimpa data lama tanpa persetujuan pengguna.
+
+Buat halaman detail setiap siswa yang menghubungkan data akademik, tahfidz, prestasi, dan riwayat pembayaran sesuai hak akses pengguna.
+
+---
+
+# 7. MANAJEMEN GURU DAN KELAS
+
+Buat modul untuk mengelola guru dan tenaga pendidik.
+
+Data guru:
+- Nama lengkap.
+- NIP atau identitas internal jika tersedia.
+- Jenis kelamin.
+- Nomor telepon.
+- Email.
+- Lembaga.
+- Jabatan.
+- Mata pelajaran.
+- Kelas yang diajar.
+- Status aktif.
+
+Fitur:
+- Tambah guru.
+- Edit guru.
+- Hapus guru.
+- Pencarian guru.
+- Pengaturan penugasan kelas.
+- Pengaturan mata pelajaran.
+- Pengaturan guru pembimbing tahfidz.
+
+Buat modul kelas yang mencakup:
+- Nama kelas.
+- Lembaga.
+- Wali kelas.
+- Daftar siswa.
+- Tahun ajaran.
+- Status kelas.
+
+Satu siswa harus terhubung dengan kelas dan lembaga yang benar.
+
+---
+
+# 8. DASHBOARD PRESTASI SISWA
+
+Buat modul khusus pengelolaan prestasi siswa.
+
+### Data prestasi
+
+- Nama siswa.
+- Lembaga.
+- Kelas.
+- Nama kegiatan atau perlombaan.
+- Bidang prestasi.
+- Tingkat perlombaan.
+- Peringkat.
+- Tanggal kegiatan.
+- Penyelenggara.
+- Keterangan.
+- Foto kegiatan.
+- Sertifikat atau dokumen penghargaan.
+
+### Kategori prestasi
+
+- Internal.
+- Kecamatan.
+- Kabupaten/Kota.
+- Provinsi.
+- Nasional.
+- Internasional.
+
+### Fitur
+
+- Tambah prestasi.
+- Edit prestasi.
+- Hapus prestasi.
+- Unggah sertifikat.
+- Unggah foto kegiatan.
+- Riwayat prestasi per siswa.
+- Filter lembaga.
+- Filter kelas.
+- Filter jenis prestasi.
+- Filter periode.
+- Ekspor laporan.
+
+### Dashboard prestasi
+
+Tampilkan:
+- Jumlah seluruh prestasi.
+- Jumlah juara 1.
+- Jumlah juara 2.
+- Jumlah juara 3.
+- Prestasi berdasarkan lembaga.
+- Prestasi berdasarkan bidang.
+- Prestasi berdasarkan tingkat perlombaan.
+- Daftar siswa dengan prestasi terbanyak.
+- Grafik perkembangan prestasi.
+
+Gunakan tampilan kartu prestasi yang menarik.
+
+Tambahkan status:
+
+- Draft.
+- Menunggu validasi.
+- Disetujui.
+- Dipublikasikan.
+
+Prestasi yang belum disetujui dan dipublikasikan tidak boleh muncul di Portal Orang Tua.
+
+---
+
+# 9. TRACKING TAHFIDZ AL-QUR'AN
+
+Buat modul tracking tahfidz sebagai salah satu fitur utama aplikasi.
+
+Modul ini harus mendukung pencatatan perkembangan hafalan setiap siswa secara terperinci.
+
+### Data setoran tahfidz
+
+- Nama siswa.
+- Lembaga.
+- Kelas.
+- Guru pembimbing.
+- Tanggal setoran.
+- Nama surah.
+- Ayat awal.
+- Ayat akhir.
+- Juz.
+- Jenis kegiatan.
+- Kualitas bacaan.
+- Catatan guru.
+
+### Jenis kegiatan
+
+- Ziyadah.
+- Murajaah.
+- Tasmi'.
+
+### Fitur tracking
+
+- Input setoran.
+- Edit setoran.
+- Riwayat hafalan.
+- Monitoring perkembangan setiap siswa.
+- Target hafalan per kelas.
+- Target hafalan per individu.
+- Grafik perkembangan hafalan.
+- Rekap hafalan berdasarkan surah.
+- Rekap berdasarkan juz.
+- Daftar siswa yang mencapai target.
+- Daftar siswa yang belum mencapai target.
+- Daftar siswa yang perlu pendampingan.
+
+### Dashboard tahfidz
+
+Tampilkan:
+- Total siswa program tahfidz.
+- Jumlah siswa yang mencapai target.
+- Jumlah siswa belum mencapai target.
+- Jumlah setoran bulan ini.
+- Rata-rata perkembangan hafalan.
+- Siswa dengan progres hafalan tertinggi.
+- Grafik perkembangan setoran bulanan.
+
+Target hafalan harus dapat dikonfigurasi berbeda untuk TKQ, SDIT, dan MDTU.
+
+Perhitungan progres harus berdasarkan hafalan unik yang telah tervalidasi. Ayat yang diulang dalam murajaah tidak boleh menambah jumlah hafalan baru.
+
+Sediakan halaman profil tahfidz setiap siswa.
+
+---
+
+# 10. DASHBOARD NILAI AKADEMIK
+
+Buat modul akademik yang dapat digunakan guru untuk mencatat dan memantau nilai siswa.
+
+### Data nilai
+
+- Nama siswa.
+- Lembaga.
+- Kelas.
+- Tahun ajaran.
+- Semester.
+- Mata pelajaran.
+- Nilai tugas.
+- Nilai praktik.
+- Nilai ujian.
+- Nilai akhir.
+- Predikat.
+- Deskripsi perkembangan belajar.
+- Guru pengampu.
+
+### Fitur
+
+- Input nilai.
+- Edit nilai.
+- Hapus nilai dengan otorisasi.
+- Rekap nilai kelas.
+- Rekap nilai mata pelajaran.
+- Riwayat nilai siswa.
+- Grafik perkembangan nilai.
+- Filter tahun ajaran.
+- Filter semester.
+- Filter lembaga.
+- Ekspor Excel.
+- Ekspor PDF.
+
+Buat pengaturan bobot penilaian yang dapat disesuaikan masing-masing lembaga.
+
+Jangan menetapkan rumus nilai secara permanen. Setiap lembaga dapat menentukan komposisi penilaiannya sendiri.
+
+### Dashboard akademik
+
+Tampilkan:
+- Rata-rata nilai seluruh siswa.
+- Rata-rata nilai per lembaga.
+- Rata-rata nilai per kelas.
+- Nilai tertinggi.
+- Daftar siswa yang memerlukan pendampingan.
+- Grafik perkembangan akademik.
+- Perbandingan nilai antarsemester.
+- Statistik berdasarkan mata pelajaran.
+
+### Validasi nilai
+
+Gunakan alur:
+
+Guru menginput nilai → Kepala Lembaga melakukan pemeriksaan/validasi → Nilai dipublikasikan → Orang tua dapat melihat nilai.
+
+Sediakan status:
+- Draft.
+- Menunggu validasi.
+- Disetujui.
+- Dipublikasikan.
+
+Nilai yang belum dipublikasikan tidak boleh tampil di Portal Orang Tua.
+
+---
+
+# 11. DASHBOARD KEUANGAN
+
+Buat modul keuangan yang lengkap dan terpisah dari modul akademik.
+
+Modul ini hanya dapat diakses Super Admin dan Admin yang memiliki izin Keuangan. Kepala Sekolah dapat melihat laporan keuangan lembaganya sesuai kewenangan.
+
+## A. PEMBAYARAN SPP
+
+Buat sistem pembayaran SPP siswa secara terstruktur.
+
+### Pengaturan SPP
+
+Super Admin atau Admin yang berwenang dapat mengatur:
+
+- Nominal SPP setiap lembaga.
+- Nominal SPP berdasarkan kelas.
+- Nominal khusus siswa jika diperlukan.
+- Periode tagihan.
+- Bulan mulai tagihan.
+- Tahun ajaran.
+- Keringanan atau pembebasan SPP.
+- Status tagihan.
+
+Setiap lembaga dapat memiliki nominal SPP yang berbeda.
+
+### Data tagihan SPP
+
+- ID tagihan.
+- Nama siswa.
+- No Induk.
+- NIS.
+- Lembaga.
+- Kelas.
+- Bulan tagihan.
+- Tahun tagihan.
+- Nominal tagihan.
+- Total pembayaran.
+- Sisa pembayaran.
+- Tanggal jatuh tempo.
+- Status pembayaran.
+
+### Status pembayaran
+
+1. Belum bayar.
+2. Dibayar sebagian.
+3. Lunas.
+4. Dibatalkan.
+
+Sistem harus mampu menangani pembayaran sebagian atau cicilan.
+
+Contoh:
+
+Tagihan SPP: Rp150.000  
+Pembayaran pertama: Rp50.000  
+Sisa pembayaran: Rp100.000  
+Status: Dibayar sebagian.
+
+Ketika pembayaran berikutnya Rp100.000 dicatat, status otomatis berubah menjadi Lunas.
+
+Jangan sampai pembayaran yang sama dihitung dua kali.
+
+### Fitur pembayaran
+
+- Membuat tagihan SPP bulanan.
+- Membuat tagihan massal berdasarkan kelas.
+- Membuat tagihan berdasarkan lembaga.
+- Mencatat pembayaran.
+- Mencatat pembayaran sebagian.
+- Mencatat pelunasan.
+- Mengunggah bukti pembayaran.
+- Mencetak kuitansi.
+- Melihat riwayat pembayaran.
+- Memperbaiki transaksi dengan hak akses khusus.
+- Mencatat petugas yang melakukan transaksi.
+
+Sediakan fitur pencarian berdasarkan nama siswa, No Induk, NIS, kelas, dan lembaga.
+
+## B. DASHBOARD MONITORING SPP
+
+Tampilkan:
+
+- Total tagihan SPP.
+- Total pembayaran bulan ini.
+- Total pembayaran yang sudah diterima.
+- Jumlah siswa yang lunas.
+- Jumlah siswa yang belum membayar.
+- Jumlah siswa yang membayar sebagian.
+- Jumlah tagihan melewati jatuh tempo.
+- Daftar pembayaran terbaru.
+- Daftar tagihan yang belum lunas.
+- Grafik pembayaran per bulan.
+- Statistik pembayaran per lembaga.
+
+Sediakan filter lembaga, kelas, bulan, dan tahun.
+
+Status belum lunas merupakan informasi administratif internal. Jangan menggunakan istilah yang menghakimi orang tua atau siswa.
+
+## C. FITUR HUBUNGI ORANG TUA VIA WHATSAPP
+
+Tambahkan tombol:
+
+**Hubungi Orang Tua via WhatsApp**
+
+Tombol tersedia pada detail tagihan siswa yang belum lunas.
+
+Ketika tombol diklik, sistem mengambil:
+
+- Nama siswa.
+- Nama orang tua.
+- Nomor WhatsApp orang tua.
+- Nama lembaga.
+- Bulan dan tahun tagihan.
+- Nominal tagihan.
+- Total pembayaran.
+- Sisa pembayaran.
+
+Sistem membuat pesan otomatis berdasarkan template yang telah disediakan.
+
+Buka WhatsApp melalui tautan resmi WhatsApp dengan nomor dan isi pesan yang sudah disiapkan.
+
+Jangan mengirimkan pesan otomatis tanpa persetujuan petugas. Petugas harus dapat memeriksa dan mengedit pesan sebelum mengirimkannya.
+
+### TEMPLATE 1 — PENGINGAT SPP UMUM
+
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Yth. Bapak/Ibu [Nama Orang Tua].
+
+Mohon izin, kami dari bagian administrasi Rumah Qur'an Temi ingin menyampaikan informasi mengenai administrasi pendidikan ananda [Nama Siswa] untuk periode [Bulan/Tahun].
+
+Berdasarkan catatan administrasi kami, pembayaran SPP untuk periode tersebut saat ini belum tercatat lunas.
+
+Apabila Bapak/Ibu telah melakukan pembayaran, kami mohon kesediaannya untuk menginformasikan atau mengirimkan bukti pembayaran agar dapat kami periksa kembali.
+
+Apabila belum sempat melakukan pembayaran, Bapak/Ibu dapat menghubungi kami apabila memerlukan informasi lebih lanjut.
+
+Terima kasih atas perhatian, kepercayaan, dan kerja sama Bapak/Ibu dalam mendukung pendidikan ananda.
+
+Semoga Allah SWT senantiasa memberikan kemudahan dan keberkahan bagi keluarga kita.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+Hormat kami,  
+Administrasi Rumah Qur'an Temi.
+
+### TEMPLATE 2 — PEMBAYARAN BELUM TERCATAT
+
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Yth. Bapak/Ibu [Nama Orang Tua].
+
+Mohon izin menghubungi Bapak/Ibu. Kami ingin melakukan konfirmasi administrasi pembayaran SPP ananda [Nama Siswa] untuk periode [Bulan/Tahun].
+
+Saat ini pembayaran tersebut belum terlihat pada rekap administrasi kami.
+
+Barangkali Bapak/Ibu sudah melakukan pembayaran, namun bukti atau informasinya belum kami terima.
+
+Apabila berkenan, mohon bantuannya untuk mengirimkan informasi pembayaran agar dapat kami sesuaikan dengan catatan administrasi.
+
+Terima kasih banyak atas perhatian dan kerja sama Bapak/Ibu.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+Administrasi Rumah Qur'an Temi.
+
+### TEMPLATE 3 — PEMBAYARAN SEBAGIAN
+
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Yth. Bapak/Ibu [Nama Orang Tua].
+
+Mohon izin menyampaikan informasi administrasi pembayaran SPP ananda [Nama Siswa].
+
+Berdasarkan catatan kami, pembayaran untuk periode [Bulan/Tahun] telah kami terima sebesar [Jumlah Pembayaran], dan masih terdapat sisa administrasi sebesar [Sisa Pembayaran].
+
+Informasi ini kami sampaikan sebagai konfirmasi agar catatan administrasi kita tetap sesuai.
+
+Apabila terdapat perbedaan catatan atau Bapak/Ibu ingin melakukan konfirmasi, kami dengan senang hati siap membantu.
+
+Terima kasih atas perhatian dan kerja sama Bapak/Ibu.
+
+Semoga Allah SWT senantiasa memberikan keberkahan.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+Administrasi Rumah Qur'an Temi.
+
+### ETIKA PENGINGAT PEMBAYARAN
+
+Pastikan seluruh pesan:
+- Selalu diawali salam.
+- Menggunakan bahasa santun.
+- Tidak mempermalukan orang tua.
+- Tidak memberikan ancaman.
+- Tidak menggunakan bahasa intimidatif.
+- Tidak menyebut siswa sebagai penunggak hutang.
+- Tidak mengirim pesan melalui grup umum.
+- Mengutamakan tabayyun dan konfirmasi.
+- Memberi kesempatan orang tua untuk menjelaskan jika ada perbedaan pencatatan.
+
+Sediakan pengaturan untuk mengedit template pesan oleh Super Admin.
+
+### D. RIWAYAT PENGINGAT WHATSAPP
+
+Simpan informasi:
+- Nama siswa.
+- Nama orang tua.
+- Nomor tujuan.
+- Periode pembayaran.
+- Petugas.
+- Tanggal pembuatan pesan.
+- Status pesan.
+
+Bedakan status:
+- Pesan disiapkan.
+- WhatsApp dibuka.
+- Petugas mengonfirmasi sudah mengirim.
+- Sudah mendapat tanggapan.
+- Sudah dilakukan tindak lanjut.
+
+Jangan mengklaim pesan terkirim hanya karena WhatsApp berhasil dibuka.
+
+## E. PEMASUKAN DAN PENGELUARAN
+
+Selain pembayaran SPP, buat fitur pencatatan pemasukan dan pengeluaran.
+
+Pemasukan:
+- SPP.
+- Pendaftaran siswa.
+- Infak.
+- Donasi.
+- Wakaf.
+- Bantuan.
+- Pemasukan lainnya.
+
+Pengeluaran:
+- Operasional.
+- Gaji dan honor.
+- Perlengkapan pendidikan.
+- Sarana dan prasarana.
+- Kegiatan pendidikan.
+- Pemeliharaan.
+- Pengeluaran lainnya.
+
+Kategori dapat ditambahkan dan diedit.
+
+Data transaksi:
+- Nomor transaksi.
+- Tanggal.
+- Jenis transaksi.
+- Kategori.
+- Lembaga.
+- Keterangan.
+- Nominal.
+- Metode pembayaran.
+- Petugas.
+- Bukti transaksi.
+- Status.
+
+### Dashboard keuangan
+
+Tampilkan:
+- Saldo awal.
+- Total pemasukan.
+- Total pengeluaran.
+- Saldo akhir.
+- Total penerimaan SPP.
+- Total pengeluaran operasional.
+- Grafik pemasukan.
+- Grafik pengeluaran.
+- Perbandingan keuangan antarbulan.
+- Rekap setiap lembaga.
+
+Gunakan rumus:
+
+Saldo Akhir = Saldo Awal + Pemasukan - Pengeluaran.
+
+PENTING: Pembayaran SPP harus tercatat dalam transaksi pemasukan melalui relasi pembayaran yang jelas, bukan dibuat sebagai dua pemasukan terpisah. Hindari penghitungan ganda.
+
+---
+
+# 12. PORTAL ORANG TUA TANPA LOGIN
+
+Buat halaman publik khusus dengan nama:
+
+**PORTAL ORANG TUA RUMAH QUR'AN TEMI**
+
+Portal ini dapat dibuka oleh orang tua melalui website utama tanpa harus membuat akun.
+
+Ketentuan utama:
+- Tidak membutuhkan akun.
+- Tidak membutuhkan login.
+- Tidak membutuhkan email.
+- Tidak membutuhkan password.
+- Tidak menggunakan OTP.
+- Tidak menggunakan kode akses.
+
+Namun, orang tua harus melakukan pencarian nama dan verifikasi identitas siswa menggunakan NIS atau Nomor Induk.
+
+## A. HALAMAN UTAMA PORTAL
+
+Tampilkan:
+
+- Logo Rumah Qur'an Temi.
+- Judul Portal Orang Tua.
+- Sambutan kepada orang tua.
+- Petunjuk penggunaan.
+- Pilihan lembaga.
+- Kolom pencarian siswa.
+
+Pilihan lembaga:
+1. TKQ Rumah Qur'an Temi.
+2. SDIT H. Maksudi Temi.
+3. MDTU Qur'ani Temi.
+
+Placeholder pencarian:
+
+"Masukkan nama lengkap anak..."
+
+Desain harus sederhana dan nyaman digunakan melalui smartphone.
+
+## B. PENCARIAN NAMA ANAK
+
+Buat fitur pencarian nama siswa yang mudah digunakan.
+
+Alur:
+1. Orang tua membuka portal.
+2. Memilih lembaga anak.
+3. Mengetik nama anak.
+4. Sistem menampilkan hasil pencarian.
+5. Orang tua memilih nama anak yang sesuai.
+6. Sistem membuka halaman verifikasi identitas.
+
+Pencarian harus mendukung sebagian nama.
+
+Jika terdapat nama siswa yang sama, tampilkan pembeda berupa:
+- Nama siswa.
+- Lembaga.
+- Kelas.
+
+Jangan menampilkan NIS, NISN, No Induk lengkap, alamat, nomor telepon, atau informasi pribadi lainnya pada hasil pencarian.
+
+## C. VERIFIKASI NIS ATAU NOMOR INDUK
+
+Setelah orang tua memilih nama anak, tampilkan halaman:
+
+**VERIFIKASI IDENTITAS SISWA**
+
+Teks penjelasan:
+
+"Untuk memastikan informasi yang ditampilkan sesuai dengan data putra/putri Bapak/Ibu, silakan masukkan NIS atau Nomor Induk siswa."
+
+Sediakan satu kolom input:
+
+"Masukkan NIS / Nomor Induk"
+
+Sediakan tombol:
+
+**VERIFIKASI DAN LIHAT DATA ANAK**
+
+Ketentuan:
+- Orang tua dapat memasukkan NIS atau No Induk.
+- Sistem mencocokkan identitas dengan siswa yang dipilih.
+- NIS dan No Induk harus diperiksa dari field database masing-masing.
+- Jangan membandingkan NIS dengan NISN atau No Induk secara sembarangan.
+- Jika cocok, lanjutkan ke profil siswa.
+- Jika tidak cocok, tampilkan pesan yang sopan: "Data yang dimasukkan belum sesuai. Silakan periksa kembali NIS atau Nomor Induk ananda."
+- Jangan menampilkan data siswa sebelum verifikasi berhasil.
+
+Tambahkan batas percobaan verifikasi, rate limiting, dan perlindungan terhadap bot agar portal tidak mudah disalahgunakan.
+
+Jangan menggunakan pencarian publik yang mengembalikan seluruh data siswa ke browser.
+
+Gunakan endpoint backend yang hanya mengembalikan data terbatas sesuai hasil pencarian dan verifikasi.
+
+**Catatan keamanan:** NIS dan Nomor Induk digunakan sebagai verifikasi praktis, bukan sebagai password yang kuat. Karena itu, portal hanya boleh menampilkan data pendidikan yang telah disetujui untuk dipublikasikan. Berikan pengaturan persetujuan publikasi dari orang tua/wali.
+
+## D. PROFIL ANAK
+
+Setelah verifikasi berhasil, tampilkan profil:
+
+- Foto siswa jika disetujui untuk dipublikasikan.
+- Nama lengkap.
+- Lembaga.
+- Kelas.
+- Tahun ajaran.
+
+Hindari menampilkan tanggal lahir lengkap, alamat, NISN, nomor telepon, dan data pribadi yang tidak diperlukan.
+
+Tambahkan tombol navigasi:
+- Nilai Akademik.
+- Prestasi Anak.
+- Perkembangan Tahfidz.
+- Laporan Akademik.
+
+## E. INFORMASI NILAI AKADEMIK
+
+Orang tua dapat melihat:
+
+- Nilai setiap mata pelajaran.
+- Nilai tugas.
+- Nilai praktik.
+- Nilai ujian.
+- Nilai akhir.
+- Rata-rata nilai.
+- Deskripsi perkembangan belajar.
+- Riwayat nilai setiap semester.
+- Grafik perkembangan akademik.
+
+Sediakan pilihan:
+- Tahun ajaran.
+- Semester.
+
+Sediakan laporan akademik yang dapat diunduh dalam PDF apabila telah diterbitkan sekolah.
+
+Hanya nilai yang telah disetujui dan dipublikasikan yang boleh terlihat.
+
+## F. INFORMASI PRESTASI ANAK
+
+Tampilkan:
+- Nama perlombaan.
+- Bidang prestasi.
+- Tingkat perlombaan.
+- Peringkat.
+- Tanggal kegiatan.
+- Penyelenggara.
+- Foto kegiatan.
+- Sertifikat penghargaan.
+- Keterangan prestasi.
+
+Gunakan desain kartu prestasi yang menarik.
+
+Orang tua dapat melihat riwayat prestasi anak selama datanya tersedia dan telah dipublikasikan.
+
+## G. INFORMASI PERKEMBANGAN TAHFIDZ
+
+Sediakan bagian khusus untuk perkembangan tahfidz yang telah disetujui untuk dipublikasikan.
+
+Tampilkan:
+- Total hafalan yang telah tervalidasi.
+- Surah yang sudah dihafal.
+- Juz yang telah dicapai.
+- Riwayat perkembangan hafalan.
+- Grafik progres hafalan.
+- Catatan perkembangan yang disetujui guru.
+
+Jangan tampilkan catatan internal guru.
+
+## H. PENGATURAN PUBLIKASI PORTAL
+
+Di dashboard administrasi, buat fitur untuk mengatur informasi yang dapat ditampilkan kepada orang tua.
+
+Super Admin, Admin, dan Kepala Lembaga sesuai kewenangannya dapat:
+
+- Mengaktifkan publikasi nilai.
+- Menonaktifkan publikasi nilai.
+- Mengaktifkan publikasi prestasi.
+- Menonaktifkan publikasi prestasi.
+- Mengatur publikasi tahfidz.
+- Memilih semester yang boleh dilihat.
+- Menyetujui atau menarik publikasi.
+- Mengatur persetujuan orang tua/wali terkait publikasi.
+
+Terapkan persetujuan publikasi orang tua dan kebijakan perlindungan data siswa.
+
+Nilai, prestasi, dan tahfidz yang belum dipublikasikan tidak boleh terlihat pada portal.
+
+**Alur akhir Portal Orang Tua:**
+
+Cari nama anak → Pilih nama anak → Masukkan NIS atau Nomor Induk → Verifikasi → Lihat profil → Lihat nilai, prestasi, dan tahfidz.
+
+Tidak ada login ataupun kode akses tambahan.
+
+---
+
+# 13. MANAJEMEN TAHUN AJARAN DAN SEMESTER
+
+Buat sistem manajemen tahun ajaran yang fleksibel.
+
+Fitur:
+- Tambah tahun ajaran.
+- Edit tahun ajaran.
+- Mengatur semester ganjil.
+- Mengatur semester genap.
+- Menetapkan tahun ajaran aktif.
+- Mengarsipkan tahun ajaran lama.
+
+Data lama tidak boleh hilang ketika tahun ajaran baru dimulai.
+
+Semua nilai, prestasi, tahfidz, dan tagihan SPP harus terhubung ke periode yang benar.
+
+---
+
+# 14. LAPORAN DAN EKSPOR DATA
+
+Buat pusat laporan untuk pengurus dan kepala lembaga.
+
+Jenis laporan:
+
+1. Laporan data siswa.
+2. Laporan guru.
+3. Laporan prestasi.
+4. Laporan tahfidz.
+5. Laporan nilai akademik.
+6. Laporan pembayaran SPP.
+7. Laporan siswa dengan tagihan belum lunas.
+8. Laporan pemasukan.
+9. Laporan pengeluaran.
+10. Laporan saldo keuangan.
+11. Laporan gabungan tiga lembaga.
+
+Sediakan filter:
+- Lembaga.
+- Kelas.
+- Tahun ajaran.
+- Semester.
+- Bulan.
+- Periode tanggal.
+
+Sediakan fungsi:
+- Ekspor Excel.
+- Ekspor CSV.
+- Unduh PDF.
+- Cetak laporan.
+
+Semua laporan harus memiliki identitas Rumah Qur'an Temi dan nama lembaga yang bersangkutan.
+
+---
+
+# 15. DATABASE DAN ARSITEKTUR TEKNOLOGI
+
+Gunakan arsitektur aplikasi modern, aman, modular, dan mudah dikembangkan.
+
+Rekomendasi teknologi:
+
+**Frontend:**
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Komponen UI reusable.
+- Library grafik yang sesuai.
+
+**Backend dan database:**
+- Firebase Authentication untuk login pengguna internal.
+- Cloud Firestore untuk database.
+- Firebase Storage untuk foto dan dokumen.
+- Cloud Functions atau backend terpercaya untuk operasi sensitif.
+
+Jika lingkungan Google AI Studio menyediakan integrasi yang berbeda, sesuaikan implementasi tanpa mengorbankan keamanan dan fungsi aplikasi.
+
+### Koleksi database utama
+
+Buat struktur database yang terorganisasi:
+
+- users
+- institutions
+- students
+- guardians
+- teachers
+- classes
+- subjects
+- academic_years
+- achievements
+- achievement_publications
+- tahfidz_records
+- tahfidz_targets
+- grades
+- grade_publications
+- financial_categories
+- student_bills
+- payments
+- financial_transactions
+- parent_publications
+- publication_consents
+- portal_search_logs
+- portal_verification_logs
+- whatsapp_reminder_logs
+- activity_logs
+- app_settings
+
+Setiap data harus memiliki:
+- ID unik.
+- ID lembaga.
+- Waktu pembuatan.
+- Waktu pembaruan.
+- Identitas pengguna yang membuat atau mengubah data.
+
+Pastikan relasi antarkoleksi konsisten.
+
+### Prinsip arsitektur
+
+- Pisahkan data berdasarkan institusi.
+- Gunakan role-based access control.
+- Gunakan server-side validation.
+- Gunakan transaksi database untuk pembayaran.
+- Hindari data ganda.
+- Gunakan audit log.
+- Hindari membaca seluruh data database melalui frontend publik.
+- Terapkan pagination dan query yang efisien.
+- Buat database index untuk pencarian dan filter yang dibutuhkan.
+
+Untuk operasi pembayaran, perubahan nilai, dan publikasi, gunakan proses backend yang aman dan tercatat.
+
+### Keamanan Firebase
+
+Buat Firebase Security Rules yang benar-benar sesuai dengan hak akses.
+
+Jangan membuat aturan akses publik yang membolehkan seluruh koleksi siswa dibaca.
+
+Portal Orang Tua harus menggunakan endpoint backend khusus yang melakukan:
+1. Validasi pencarian siswa.
+2. Pencocokan NIS atau No Induk.
+3. Pengecekan status publikasi.
+4. Pemeriksaan persetujuan publikasi.
+5. Pengembalian data yang memang boleh dilihat.
+
+Jangan pernah menaruh Firebase Admin SDK credentials atau secret key di frontend.
+
+---
+
+# 16. NOTIFIKASI DAN LOG AKTIVITAS
+
+Buat notifikasi internal untuk:
+- Nilai yang menunggu validasi.
+- Prestasi yang menunggu persetujuan.
+- Setoran tahfidz terbaru.
+- Pembayaran SPP terbaru.
+- Tagihan yang melewati jatuh tempo.
+- Transaksi keuangan terbaru.
+
+Buat log aktivitas yang mencatat:
+- Pengguna.
+- Jenis aktivitas.
+- Data yang diubah.
+- Waktu aktivitas.
+- Lembaga.
+- Informasi perubahan yang relevan.
+
+Log penting harus bersifat tidak mudah diubah atau dihapus oleh pengguna biasa.
+
+---
+
+# 17. STRUKTUR MENU APLIKASI
+
+Gunakan struktur sidebar berikut.
+
+### DASHBOARD
+- Dashboard Utama.
+- Ringkasan Semua Lembaga.
+
+### DATA MASTER
+- Data Siswa.
+- Data Guru.
+- Data Kelas.
+- Data Mata Pelajaran.
+- Tahun Ajaran.
+
+### PRESTASI SISWA
+- Dashboard Prestasi.
+- Data Prestasi.
+- Riwayat Prestasi.
+- Validasi Prestasi.
+
+### TAHFIDZ
+- Dashboard Tahfidz.
+- Tracking Hafalan.
+- Target Hafalan.
+- Riwayat Setoran.
+
+### AKADEMIK
+- Dashboard Akademik.
+- Input Nilai.
+- Rekap Nilai.
+- Riwayat Akademik.
+- Validasi Nilai.
+- Publikasi Nilai.
+
+### KEUANGAN
+- Dashboard Keuangan.
+- Pengaturan SPP.
+- Tagihan SPP.
+- Pembayaran SPP.
+- Riwayat Pembayaran.
+- Monitoring SPP.
+- Pengingat WhatsApp.
+- Pemasukan.
+- Pengeluaran.
+- Laporan Keuangan.
+
+### PORTAL ORANG TUA
+- Pengaturan Portal.
+- Publikasi Akademik.
+- Publikasi Prestasi.
+- Publikasi Tahfidz.
+- Persetujuan Publikasi.
+
+### LAPORAN
+- Laporan Siswa.
+- Laporan Prestasi.
+- Laporan Tahfidz.
+- Laporan Akademik.
+- Laporan SPP.
+- Laporan Keuangan.
+
+### PENGATURAN
+- Manajemen Pengguna.
+- Role dan Hak Akses.
+- Pengaturan Lembaga.
+- Tahun Ajaran.
+- Template WhatsApp.
+- Log Aktivitas.
+- Pengaturan Aplikasi.
+
+Tampilkan menu sesuai hak akses masing-masing pengguna.
+
+Portal Orang Tua merupakan halaman publik tersendiri dan tidak termasuk dalam sidebar administrasi internal.
+
+---
+
+# 18. STANDAR IMPLEMENTASI
+
+Saya tidak menginginkan aplikasi yang hanya menampilkan tampilan visual tanpa fungsi.
+
+Setiap fitur harus dilengkapi dengan:
+- Form input yang berfungsi.
+- Validasi input.
+- Proses penyimpanan database.
+- Fitur edit.
+- Fitur hapus dengan otorisasi.
+- Fitur pencarian.
+- Filter.
+- Loading indicator.
+- Notifikasi keberhasilan atau kegagalan.
+- Penanganan error.
+- Empty state ketika belum ada data.
+
+Gunakan komponen yang reusable agar kode mudah dikembangkan.
+
+Pastikan tampilan nyaman digunakan di layar desktop dan smartphone.
+
+Gunakan format tanggal Indonesia dan format mata uang Rupiah (Rp).
+
+Jangan menggunakan angka atau data dummy seolah-olah merupakan data nyata.
+
+Data demo harus diberi label DEMO dan dapat dibersihkan tanpa mengganggu data operasional.
+
+---
+
+# 19. TAHAPAN PEMBANGUNAN APLIKASI
+
+Bangun secara bertahap, tetapi pertahankan satu arsitektur dan satu database yang terintegrasi.
+
+### FASE 1 — FONDASI SISTEM
+- Desain UI/UX.
+- Struktur frontend.
+- Firebase.
+- Database.
+- Login internal.
+- Empat role pengguna.
+- Hak akses.
+- Pengaturan tiga lembaga.
+- Dashboard utama.
+
+### FASE 2 — DATA MASTER
+- Data siswa.
+- Data guru.
+- Data kelas.
+- Data mata pelajaran.
+- Impor Excel.
+- Ekspor data.
+
+### FASE 3 — PRESTASI DAN TAHFIDZ
+- Modul prestasi.
+- Validasi prestasi.
+- Tracking tahfidz.
+- Target hafalan.
+- Riwayat setoran.
+
+### FASE 4 — AKADEMIK
+- Input nilai.
+- Rekap nilai.
+- Konfigurasi penilaian.
+- Validasi nilai.
+- Publikasi nilai.
+
+### FASE 5 — KEUANGAN
+- Pengaturan nominal SPP.
+- Tagihan SPP bulanan.
+- Pencatatan pembayaran.
+- Pembayaran sebagian.
+- Pelunasan.
+- Monitoring tunggakan.
+- Pengingat WhatsApp.
+- Pemasukan dan pengeluaran.
+- Laporan keuangan.
+
+### FASE 6 — PORTAL ORANG TUA
+- Halaman portal publik.
+- Pencarian nama anak.
+- Pemilihan siswa.
+- Verifikasi NIS atau Nomor Induk.
+- Profil siswa.
+- Informasi nilai akademik.
+- Informasi prestasi.
+- Informasi tahfidz.
+- Unduh laporan.
+
+### FASE 7 — LAPORAN DAN PENGUJIAN
+- Semua laporan.
+- Ekspor Excel.
+- Ekspor PDF.
+- Pengujian hak akses.
+- Pengujian keamanan.
+- Pengujian integrasi database.
+- Pengujian tampilan smartphone.
+
+---
+
+# 20. KRITERIA KEBERHASILAN APLIKASI
+
+Aplikasi dinyatakan berhasil apabila:
+
+1. Ketiga lembaga dapat dikelola dalam satu aplikasi.
+2. Super Admin dapat melihat seluruh data.
+3. Admin hanya dapat mengakses lembaga dan modul yang diizinkan.
+4. Guru dapat melakukan tugas akademik sesuai kewenangan.
+5. Kepala Sekolah dapat memantau lembaga yang dipimpin.
+6. Data siswa dapat diimpor dari Excel dengan benar.
+7. Prestasi siswa dapat dicatat dan dipublikasikan.
+8. Perkembangan tahfidz dapat dipantau secara akurat.
+9. Nilai akademik dapat diinput, divalidasi, dan dipublikasikan.
+10. Tagihan SPP dapat dibuat secara otomatis berdasarkan periode.
+11. Pembayaran SPP sebagian dan lunas dapat dicatat dengan benar.
+12. Dashboard keuangan tidak menghitung transaksi dua kali.
+13. Bendahara dapat menyiapkan pesan WhatsApp yang santun.
+14. Portal orang tua dapat mencari siswa berdasarkan nama.
+15. Orang tua dapat memverifikasi menggunakan NIS atau No Induk.
+16. Orang tua dapat melihat nilai dan prestasi yang sudah dipublikasikan.
+17. Orang tua tidak dapat melihat data pribadi yang tidak diperlukan.
+18. Semua data tersimpan secara permanen di database.
+19. Seluruh laporan dapat diunduh.
+20. Aplikasi responsif dan tidak memiliki tombol yang hanya menjadi pajangan.
+
+---
+
+# 21. INSTRUKSI KHUSUS UNTUK GOOGLE AI STUDIO
+
+Mulailah pekerjaan dengan memahami seluruh kebutuhan sistem di atas.
+
+Jangan langsung membuat seluruh fitur dalam satu komponen besar atau satu file kode.
+
+Buat struktur proyek yang modular, pisahkan:
+- Komponen UI.
+- Halaman.
+- Routing.
+- Services.
+- Database.
+- Authentication.
+- Authorization.
+- Utilities.
+- Types atau interfaces.
+- Backend functions.
+
+Prioritaskan implementasi yang benar-benar berfungsi.
+
+**Urutan pengerjaan pertama:**
+1. Buat desain dashboard utama yang profesional.
+2. Buat struktur database.
+3. Integrasikan Firebase.
+4. Implementasikan login empat role.
+5. Implementasikan pemisahan tiga lembaga.
+6. Buat manajemen data siswa.
+7. Pastikan CRUD dan database berjalan sebelum melanjutkan ke modul berikutnya.
+
+Setelah setiap fase selesai, lakukan pengujian sebelum melanjutkan.
+
+Jangan menghapus fitur yang sudah berhasil dibuat saat menambahkan fitur baru.
+
+Jangan mengganti struktur database secara sembarangan.
+
+Jika ada perubahan schema, lakukan migrasi yang aman dan pertahankan seluruh data lama.
+
+Jika ada fitur yang belum dapat diimplementasikan karena membutuhkan konfigurasi eksternal, jelaskan kebutuhan konfigurasi tersebut dengan jelas.
+
+Berikan petunjuk instalasi, konfigurasi Firebase, deployment, dan cara membuat akun Super Admin pertama.
+
+**HASIL AKHIR YANG DIINGINKAN:**
+
+Sebuah aplikasi web Sistem Informasi Terpadu Rumah Qur'an Temi yang modern, profesional, aman, responsif, terintegrasi, dan siap dikembangkan untuk mendukung pengelolaan tiga lembaga pendidikan.
+
+Fokus utama aplikasi adalah pengelolaan pendidikan yang tertib, pemantauan prestasi, pembinaan tahfidz, transparansi akademik, pengelolaan keuangan, dan komunikasi yang baik dengan orang tua.
+
+Seluruh sistem harus mengutamakan kemudahan penggunaan, keamanan data siswa, ketepatan pencatatan, dan nilai-nilai adab dalam pelayanan pendidikan Islam.
+
+Mulai dari fase pertama dan jangan melompati fondasi database serta keamanan sistem.
